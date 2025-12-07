@@ -4,11 +4,14 @@ from kmp_search import kmp_search
 from boyer_moore_search import boyer_moore_search
 from rabin_karp_search import rabin_karp_search
 
+number_of_repeated_exec = int(input("Enter number of times to repeat execution for time measurement (e.g., 1000): "))
+number_of_random_patterns = int(input("Enter number of random patterns to generate for testing (e.g., 10): "))
+
 def get_string_pattern_search_average_time(source_string: str, patterns: list[str], search_function: callable) -> float:
     total_time = 0.0
     for pattern in patterns:
         print(f"Measuring time for pattern: '{pattern}' in source_string {source_string[:10]}... using {search_function.__name__}")
-        exec_time = timeit.timeit(lambda: search_function(source_string, pattern), number=10)
+        exec_time = timeit.timeit(lambda: search_function(source_string, pattern), number=number_of_repeated_exec)
         print(f"Time taken: {exec_time} seconds")
         total_time += exec_time
     average_time = total_time / len(patterns) if patterns else 0.0
@@ -24,17 +27,17 @@ def compare_string_pattern_search_for_file(source_file_name: str) -> dict[str, f
     with open(source_file_name, 'r', encoding='utf-8') as file:
         source_string = file.read()
 
-    # Create 10 random patterns that should exist in the source_string
+    # Create some random patterns that should exist in the source_string
     patterns_to_be_found = []
-    for _ in range(10):
+    for _ in range(number_of_random_patterns):
         rand_pattern_length = random.randint(3, 20)
         rand_pattern_starting_index = random.randint(0, len(source_string) - rand_pattern_length)
         pattern = source_string[rand_pattern_starting_index: rand_pattern_starting_index + rand_pattern_length]
         patterns_to_be_found.append(pattern)
 
-    # Create 10 random patterns that should not exist in the source_string
+    # Create some random patterns that should not exist in the source_string
     patterns_do_not_exist = []
-    for _ in range(10):
+    for _ in range(number_of_random_patterns):
         rand_pattern_length = random.randint(3, 20)
         pattern = ''.join(random.choices('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', k=rand_pattern_length))
         patterns_do_not_exist.append(pattern)
@@ -66,12 +69,6 @@ if __name__ == "__main__":
         "Rabin-Karp": (results1["Rabin-Karp-hasnt-average"] + results2["Rabin-Karp-hasnt-average"]) / 2,
     }
     best_when_pattern_not_exists = min(average_when_pattern_not_exists, key=average_when_pattern_not_exists.get)
-
-    winning_title = {
-        "KMP": "",
-        "Boyer-Moore": "",
-        "Rabin-Karp": "",
-    }
 
     # print results in aligned markdown table format
     label_width = 33
