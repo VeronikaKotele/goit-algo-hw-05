@@ -70,60 +70,64 @@ if __name__ == "__main__":
     }
     best_when_pattern_not_exists = min(average_when_pattern_not_exists, key=average_when_pattern_not_exists.get)
 
-    # print results in aligned markdown table format
-    label_width = 33
-    kmp_width = 14
-    bm_width = 17
-    rk_width = 14
-    row_template = (
-        f"| {{label:<{label_width}}} | {{kmp:>{kmp_width}}} | {{bm:>{bm_width}}} | {{rk:>{rk_width}}} |"
-    )
+    # md_file.write results in aligned markdown table format
+    with open('results.md', 'w', encoding='utf-8') as md_file:
+        
+        label_width = 33
+        kmp_width = 14
+        bm_width = 17
+        rk_width = 14
+        row_template = (
+            f"| {{label:<{label_width}}} | {{kmp:>{kmp_width}}} | {{bm:>{bm_width}}} | {{rk:>{rk_width}}} |\n"
+        )
 
-    print(row_template.format(
-        label="Pattern search average Time",
-        kmp="KMP",
-        bm="Boyer-Moore",
-        rk="Rabin-Karp",
-    ))
-    print(row_template.format(
-        label="-" * label_width,
-        kmp="-" * kmp_width,
-        bm="-" * bm_width,
-        rk="-" * rk_width,
-    ))
-    print(row_template.format(
-        label="article 1 - pattern exists",
-        kmp=f"{results1['KMP-found-average']:.10f}",
-        bm=f"{results1['Boyer-Moore-found-average']:.10f}",
-        rk=f"{results1['Rabin-Karp-found-average']:.10f}",
-    ))
-    print(row_template.format(
-        label="article 1 - pattern not found",
-        kmp=f"{results1['KMP-hasnt-average']:.10f}",
-        bm=f"{results1['Boyer-Moore-hasnt-average']:.10f}",
-        rk=f"{results1['Rabin-Karp-hasnt-average']:.10f}",
-    ))
-    print(row_template.format(
-        label="article 2 - pattern exists",
-        kmp=f"{results2['KMP-found-average']:.10f}",
-        bm=f"{results2['Boyer-Moore-found-average']:.10f}",
-        rk=f"{results2['Rabin-Karp-found-average']:.10f}",
-    ))
-    print(row_template.format(
-        label="article 2 - pattern not found",
-        kmp=f"{results2['KMP-hasnt-average']:.10f}",
-        bm=f"{results2['Boyer-Moore-hasnt-average']:.10f}",
-        rk=f"{results2['Rabin-Karp-hasnt-average']:.10f}",
-    ))
-    print(row_template.format(
-        label="the best when pattern exists",
-        kmp="yes" if best_when_pattern_exists == "KMP" else "no",
-        bm="yes" if best_when_pattern_exists == "Boyer-Moore" else "no",
-        rk="yes" if best_when_pattern_exists == "Rabin-Karp" else "no",
-    ))
-    print(row_template.format(
-        label="the best when pattern not found",
-        kmp="yes" if best_when_pattern_not_exists == "KMP" else "no",
-        bm="yes" if best_when_pattern_not_exists == "Boyer-Moore" else "no",
-        rk="yes" if best_when_pattern_not_exists == "Rabin-Karp" else "no",
-    ))
+        md_file.write(row_template.format(
+            label="Pattern search average Time",
+            kmp="KMP",
+            bm="Boyer-Moore",
+            rk="Rabin-Karp",
+        ))
+        md_file.write(row_template.format(
+            label="-" * label_width,
+            kmp="-" * kmp_width,
+            bm="-" * bm_width,
+            rk="-" * rk_width,
+        ))
+        md_file.write(row_template.format(
+            label="article 1 - pattern exists",
+            kmp=f"{results1['KMP-found-average']:.10f}",
+            bm=f"{results1['Boyer-Moore-found-average']:.10f}",
+            rk=f"{results1['Rabin-Karp-found-average']:.10f}",
+        ))
+        md_file.write(row_template.format(
+            label="article 1 - pattern not found",
+            kmp=f"{results1['KMP-hasnt-average']:.10f}",
+            bm=f"{results1['Boyer-Moore-hasnt-average']:.10f}",
+            rk=f"{results1['Rabin-Karp-hasnt-average']:.10f}",
+        ))
+        md_file.write(row_template.format(
+            label="article 2 - pattern exists",
+            kmp=f"{results2['KMP-found-average']:.10f}",
+            bm=f"{results2['Boyer-Moore-found-average']:.10f}",
+            rk=f"{results2['Rabin-Karp-found-average']:.10f}",
+        ))
+        md_file.write(row_template.format(
+            label="article 2 - pattern not found",
+            kmp=f"{results2['KMP-hasnt-average']:.10f}",
+            bm=f"{results2['Boyer-Moore-hasnt-average']:.10f}",
+            rk=f"{results2['Rabin-Karp-hasnt-average']:.10f}",
+        ))
+        md_file.write(row_template.format(
+            label="the best when pattern exists",
+            kmp="yes" if best_when_pattern_exists == "KMP" else "no",
+            bm="yes" if best_when_pattern_exists == "Boyer-Moore" else "no",
+            rk="yes" if best_when_pattern_exists == "Rabin-Karp" else "no",
+        ))
+        md_file.write(row_template.format(
+            label="the best when pattern not found",
+            kmp="yes" if best_when_pattern_not_exists == "KMP" else "no",
+            bm="yes" if best_when_pattern_not_exists == "Boyer-Moore" else "no",
+            rk="yes" if best_when_pattern_not_exists == "Rabin-Karp" else "no",
+        ))
+
+    print("Results written to results.md")
